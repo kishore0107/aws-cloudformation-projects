@@ -1,0 +1,35 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: Day 1 - S3 Bucket using AWS CloudFormation
+
+Resources:
+  BackupBucket:
+    Type: AWS::S3::Bucket
+
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+
+      Tags:
+        - Key: Environment
+          Value: Dev
+        - Key: Project
+          Value: CloudFormationTraining
+
+Outputs:
+  BucketName:
+    Description: S3 Bucket Name
+    Value: !Ref BackupBucket
+
+  BucketArn:
+    Description: S3 Bucket ARN
+    Value: !GetAtt BackupBucket.Arn
